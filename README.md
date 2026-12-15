@@ -1,19 +1,19 @@
 # casdoor-cli
 
-面向自建旧版 Casdoor 的 Go CLI，支持用户、角色、权限、应用管理。单个二进制、无第三方运行依赖，默认 JSON 输出，适合人工和 AI Agent 调用。
+面向自建旧版 Casdoor 的 Rust CLI，支持用户、角色、权限、应用管理。单个二进制、无第三方运行依赖，默认 JSON 输出，适合人工和 AI Agent 调用。
 
 ## 安装
 
-需要 Go 1.23+：
+使用稳定版 Rust 工具链。
 
 ```sh
 git clone git@github.com:BackFire/casdoor-cli.git
 cd casdoor-cli
-go build -trimpath -o bin/casdoor .
-./bin/casdoor --help
+cargo build --release --locked
+./target/release/casdoor --help
 ```
 
-可将 `bin/casdoor` 安装到 PATH 中。运行二进制不需要 Go。
+可将 `target/release/casdoor` 安装到 PATH 中。运行二进制不需要 Rust。
 
 ## Codex Skill
 
@@ -140,12 +140,13 @@ printf '%s\n' '{"displayName":"Readers"}' |
 
 ## 验证与兼容范围
 
-已针对生产自建旧版验证四类资源的分页列表和单条查询，认证使用 Basic Auth。未在生产执行写测试。更新、创建、删除、成员管理、错误响应、脱敏、身份保护和未知字段保留，由本地 HTTP 模拟服务测试覆盖；官方新版的整套兼容性尚未验证。
+原 Go 版已针对生产自建旧版验证四类资源的分页列表和单条查询，认证使用 Basic Auth。Rust 版尚未访问生产环境。更新、创建、删除、成员管理、错误响应、脱敏、身份保护和未知字段保留，由本地 HTTP 模拟服务测试覆盖；官方新版的整套兼容性尚未验证。
 
 ```sh
-go test -race -cover ./...
-go vet ./...
-go build ./...
+cargo fmt --check
+cargo clippy --all-targets --locked -- -D warnings
+cargo test --locked
+cargo build --release --locked
 ```
 
 CI 执行相同的测试、静态检查和构建，不需要任何生产凭据。

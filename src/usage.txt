@@ -1,0 +1,35 @@
+casdoor — Casdoor management CLI
+
+Usage:
+  casdoor <user|role|permission|application> list [flags]
+  casdoor <resource> get OWNER/NAME [flags]
+  casdoor <resource> create --file FILE [flags]
+  casdoor <resource> update OWNER/NAME --file PATCH.json [flags]
+  casdoor <resource> delete OWNER/NAME [flags]
+  casdoor <role|permission> <add-user|remove-user> OWNER/NAME --user ORG/USER
+  casdoor <role|permission> <add-role|remove-role> OWNER/NAME --role OWNER/ROLE
+  casdoor permission by-role OWNER/ROLE [flags]
+  casdoor config show [flags]
+  casdoor version
+
+Global flags (after resource/action, before or after ID):
+  --config FILE          JSON config (default: ~/.config/casdoor/config.json)
+  --profile NAME         Select profile (or CASDOOR_PROFILE)
+  --endpoint URL         Override server endpoint
+  --owner OWNER          List owner (required unless profile/env sets it)
+  --timeout DURATION     Request timeout (default: 30s)
+  --show-secrets         Include credentials in output (default: redacted)
+  --dry-run              Preview a write; update previews perform a GET only
+
+Input/output:
+  --file FILE            JSON object; '-' reads standard input
+  --columns a,b          User update DB columns; otherwise server defaults apply
+  --page N --page-size N Paginated list (both required together)
+  --field F --value V    Server-side list filter (requires pagination)
+  --sort-field F --sort-order ascend|descend   Sort a paginated list
+  --organization ORG    Filter application list by organization
+
+Results are JSON on stdout; errors are JSON on stderr with exit code 1.
+Updates merge top-level fields into the existing object; arrays/objects replace
+whole fields. Unknown server fields are preserved. Identity changes are rejected.
+No automatic retries or interactive prompts. See README for authentication.
